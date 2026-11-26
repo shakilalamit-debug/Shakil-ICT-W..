@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shakil ICT – Video Downloader</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f1ff;--text:#161233;--muted:#5b5877;--glass:rgba(255,255,255,.65);--edge:rgba(120,100,255,.22);--a:#6d4aff;--b:#ff4fa3;--c:#22d3ee;--field:#ffffff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0820;--text:#f1eeff;--muted:#a9a5cf;--glass:rgba(28,22,66,.6);--edge:rgba(150,130,255,.25);--field:#141036;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0820;--text:#f1eeff;--muted:#a9a5cf;--glass:rgba(28,22,66,.6);--edge:rgba(150,130,255,.25);--field:#141036;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.65;overflow-x:hidden;min-height:100vh}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:var(--a);top:-120px;left:-100px}
+.b2{width:360px;height:360px;background:var(--b);bottom:-100px;right:-80px;animation-delay:-5s}
+.b3{width:300px;height:300px;background:var(--c);top:40%;left:55%;animation-delay:-9s;opacity:.3}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(50px,-40px) scale(1.12)}66%{transform:translate(-40px,50px) scale(.92)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(109,74,255,.55)}100%{box-shadow:0 0 0 18px rgba(109,74,255,0)}}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:32px 16px 40px}
+.rise{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
+nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;display:flex;align-items:center;gap:10px}
+.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.pill{font-size:13px;font-weight:600;padding:5px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px)}
+.hero{text-align:center;margin-bottom:34px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(40px,8vw,78px);line-height:1.08;margin:0 0 14px;letter-spacing:-1.5px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.hero p{max-width:560px;margin:0 auto;color:var(--muted);font-size:18px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
+.pf{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:18px;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(10px);color:var(--text);font:inherit;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pf:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 30px rgba(109,74,255,.25)}
+.pf.on{border-color:var(--a);box-shadow:0 0 0 3px rgba(109,74,255,.3),0 14px 30px rgba(109,74,255,.25);transform:translateY(-4px)}
+.pf i{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;color:#fff;font-style:normal;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;transition:transform .4s}
+.pf:hover i,.pf.on i{transform:rotate(360deg) scale(1.08)}
+.pf.more{opacity:.55;cursor:default;border-style:dashed}.pf.more:hover{transform:none;box-shadow:none}
+.box{padding:24px}
+.box h2{font-family:"Space Grotesk",sans-serif;margin:0 0 2px;font-size:24px}
+.box p{margin:0 0 16px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 240px;min-width:0;padding:15px 16px;border-radius:14px;border:1px solid var(--edge);background:var(--field);color:var(--text);font:inherit;transition:box-shadow .2s}
+input:focus{outline:none;box-shadow:0 0 0 3px rgba(109,74,255,.4)}
+.act{padding:15px 22px;border-radius:14px;border:0;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s}
+.act:active{transform:scale(.96)}
+.paste{background:var(--field);color:var(--text);border:1px solid var(--edge)}
+.go{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;animation:pulse 2.2s infinite}
+@media(max-width:520px){.act{flex:1}}
+#msg{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--field);border:1px solid var(--edge);animation:rise .4s}
+#msg.err{border-color:#ff4d6d;color:#ff4d6d}
+h3{font-family:"Space Grotesk",sans-serif;font-size:28px;text-align:center;margin:54px 0 20px}
+.steps,.feat{display:grid;gap:14px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}.feat{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:480px) and (max-width:759px){.feat{grid-template-columns:1fr 1fr}}
+.card{padding:22px;transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.num{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;margin-bottom:10px}
+.card strong{display:block;font-size:18px;margin-bottom:2px}
+.card span{color:var(--muted);font-size:15px}
+details{padding:14px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:44px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+<nav class="rise">
+  <div class="brand"><i>↓</i>Shakil ICT</div>
+  <span class="pill">Free &amp; fast</span>
+</nav>
+
+<section class="hero rise d1">
+  <h1>Download videos<br>from <span>anywhere</span></h1>
+  <p>Copy the link, paste it here, and save the video in seconds. Works smoothly on phones, tablets and computers.</p>
+</section>
+
+<div class="grid rise d2" id="grid"></div>
+
+<div class="box glass rise d3">
+  <h2 id="title"></h2>
+  <p>Paste the video link in the box below.</p>
+  <div class="row">
+    <input id="url" type="url" autocomplete="off">
+    <button class="act paste" id="paste" type="button">Paste</button>
+    <button class="act go" id="go" type="button">Download</button>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<h3 class="rise d4">How it works</h3>
+<div class="steps rise d4">
+  <div class="card glass"><div class="num">1</div><strong>Copy the link</strong><span>Tap Share in the app or browser and choose Copy link.</span></div>
+  <div class="card glass"><div class="num">2</div><strong>Paste it here</strong><span>Drop the link into the box above.</span></div>
+  <div class="card glass"><div class="num">3</div><strong>Hit Download</strong><span>Your file is prepared right away.</span></div>
+</div>
+
+<h3 class="rise d5">Why Shakil ICT</h3>
+<div class="feat rise d5">
+  <div class="card glass"><strong>7 platforms</strong><span>One site for all your favorite apps.</span></div>
+  <div class="card glass"><strong>No install</strong><span>Works right in your browser.</span></div>
+  <div class="card glass"><strong>Any screen</strong><span>Phone, tablet or desktop.</span></div>
+  <div class="card glass"><strong>Dark mode</strong><span>Easy on the eyes at night.</span></div>
+</div>
+
+<h3 class="rise d5">Common questions</h3>
+<details class="glass"><summary>Where do I copy the link from?</summary><p>Open the video, tap the Share button, and choose “Copy link”.</p></details>
+<details class="glass"><summary>Where is the video saved?</summary><p>The file goes to your device’s Downloads folder.</p></details>
+<details class="glass"><summary>Can I download any video?</summary><p>Please download only your own videos or content you have permission to save, and respect copyright.</p></details>
+
+<footer>© Shakil ICT · All rights reserved</footer>
+</div>
+<script>
+var API_ENDPOINT = ""; // Your backend address, e.g. https://api.yoursite.com (no trailing slash)
+var P=[
+ {n:"YouTube",c:"#e62117",l:"YT",h:["youtube.com","youtu.be"]},
+ {n:"TikTok",c:"#111111",l:"TT",h:["tiktok.com"]},
+ {n:"Facebook",c:"#1877f2",l:"f",h:["facebook.com","fb.watch","fb.com"]},
+ {n:"Instagram",c:"#d62976",l:"IG",h:["instagram.com"]},
+ {n:"Twitter / X",c:"#000000",l:"X",h:["twitter.com","x.com"]},
+ {n:"Pinterest",c:"#e60023",l:"P",h:["pinterest.com","pin.it"]},
+ {n:"Snapchat",c:"#e6b800",l:"SC",h:["snapchat.com"]}
+];
+var cur=0,grid=document.getElementById("grid"),url=document.getElementById("url"),msg=document.getElementById("msg");
+function show(t,e){msg.style.display="block";msg.className=e?"err":"";msg.textContent=t}
+function render(){
+  grid.innerHTML="";
+  P.forEach(function(p,i){
+    var b=document.createElement("button");b.type="button";b.className="pf"+(i===cur?" on":"");
+    var ic=document.createElement("i");ic.style.background=p.c;ic.textContent=p.l;
+    var s=document.createElement("span");s.textContent=p.n;
+    b.appendChild(ic);b.appendChild(s);
+    b.onclick=function(){cur=i;msg.style.display="none";render()};
+    grid.appendChild(b);
+  });
+  var m=document.createElement("div");m.className="pf more";
+  var mi=document.createElement("i");mi.style.background="#8a8f98";mi.textContent="+";
+  var ms=document.createElement("span");ms.textContent="More soon";
+  m.appendChild(mi);m.appendChild(ms);grid.appendChild(m);
+  document.getElementById("title").textContent=P[cur].n+" Video Downloader";
+  url.placeholder="Paste your "+P[cur].n+" link here…";
+}
+document.getElementById("paste").onclick=function(){
+  if(navigator.clipboard&&navigator.clipboard.readText){
+    navigator.clipboard.readText().then(function(t){url.value=t}).catch(function(){show("Please allow clipboard access, or paste manually.",true)});
+  }else{show("Paste button isn’t supported in this browser. Please paste manually.",true)}
+};
+document.getElementById("go").onclick=function(){
+  var v=url.value.trim(),u;
+  try{u=new URL(v)}catch(e){return show("Please enter a valid link.",true)}
+  var host=u.hostname.replace(/^www\.|^m\./,"");
+  var ok=P[cur].h.some(function(h){return host===h||host.endsWith("."+h)});
+  if(!ok)return show("This link isn’t from "+P[cur].n+". Please pick the right platform.",true);
+  if(!API_ENDPOINT)return show("Link looks good ✓ — connect a backend API to enable real downloads.",false);
+  show("Processing…",false);
+  fetch(API_ENDPOINT+"/info?url="+encodeURIComponent(v)).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.formats){msg.textContent="";var h=document.createElement("strong");h.textContent=(d.title||"Video")+" — choose quality:";msg.appendChild(h);var w=document.createElement("div");w.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px";d.formats.forEach(function(f){var a=document.createElement("a");a.href=API_ENDPOINT+"/download?url="+encodeURIComponent(v)+"&height="+f.height;a.textContent="⬇ "+f.label;a.style.cssText="padding:8px 14px;border-radius:10px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-decoration:none;font-weight:600";w.appendChild(a)});msg.appendChild(w)}
+    else show((d&&d.error)||"No download options were found.",true);
+  }).catch(function(){show("Something went wrong with the server.",true)});
+};
+render();
+</script>
+</body>
+</html>

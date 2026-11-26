@@ -1,0 +1,6 @@
+{
+  "name": "Shakil ICT – Video Downloader",
+  "description": "Download videos from YouTube, TikTok, Facebook, Instagram, Twitter/X, Pinterest, and Snapchat in up to 4K and 1080p Full HD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
